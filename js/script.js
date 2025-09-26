@@ -286,3 +286,84 @@
     })();
 
 })(jQuery);
+
+document.addEventListener('DOMContentLoaded', function() {
+    const name = "Gabriel Iyas";
+
+    const greetingElement = document.getElementById('greeting');
+
+    greetingElement.textContent += name;
+
+});
+
+document.addEventListener('DOMContentLoaded', function() {
+        const contact = document.getElementById('contact');
+        
+        // --- Real-time validation for the Phone Number field ---
+        const phoneInput = document.getElementById('phone');
+        phoneInput.addEventListener('input', function(event) {
+            // Replace any character that is NOT a number with an empty string
+            event.target.value = event.target.value.replace(/[^0-9]/g, "");
+        });
+
+        // Listen for the form submission
+        contact.addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            console.clear();
+            console.log("--- Form Validation Check ---");
+
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = phoneInput.value.trim(); // Use the variable we already defined
+            const message = document.getElementById('message').value.trim();
+
+            let isValid = true;
+
+            // --- 1. Name Validation ---
+            if (name === "") {
+                console.error("Name: Please enter your name");
+                isValid = false;
+            } else {
+                console.log("Name:", name); // MODIFIED
+            }
+
+            // --- 2. Email Validation ---
+            if (email === "") {
+                console.error("Email: Please enter your email address");
+                isValid = false;
+            } else if (!email.includes("@")) {
+                console.error("Email: Invalid email format (must include '@')");
+                isValid = false;
+            } else {
+                console.log("Email:", email);
+            }
+            
+            // --- 3. Phone Number Validation ---
+            // The real-time validation already prevents non-numbers,
+            // so we just need to check if it's empty.
+            if (phone === "") {
+                console.error("Phone Number: Please enter your phone number");
+                isValid = false;
+            } else {
+                console.log("Phone Number:", phone); 
+            }
+            
+            // --- 4. Message Validation ---
+            if (message === "") {
+                console.error("Message: Please enter your message");
+                isValid = false;
+            } else {
+                console.log("Message:", message); 
+            }
+            
+            console.log("---------------------------");
+
+            if (isValid) {
+                console.log("Form is valid! Submitting the following data:");
+                console.log({ name, email, phone, message });
+            } else {
+                console.warn("Form has errors. Please correct them.");
+            }
+        });
+    });
